@@ -653,6 +653,20 @@
   letter-spacing: 2px;
   margin: 0;
 }
+    .mobile-about-link {
+  display: none;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+@media (max-width: 650px) {
+  .mobile-about-link {
+    display: block;
+  }
+}
   </style>
 </head>
 
@@ -676,6 +690,12 @@
         <button onclick="showView('qr')">CÓDIGOS QR</button>
         <button onclick="showView('web')">PÁGINAS WEB</button>
         <button onclick="showView('ia')">IA</button>
+        <a href="https://novat-pages.github.io/Presentation.novat/"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="mobile-about-link">
+   MÁS SOBRE NOSOTROS
+        </a>
       </nav>
 
     </div>
