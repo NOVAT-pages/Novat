@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>NOVAT | Tu futuro está en tu mente</title>
+<style>
+:root{
+  --bg:#050505;--panel:#101010;--panel2:#171717;--silver:#d2d2d2;
+  --muted:#929292;--line:#353535;--white:#f4f4f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;letter-spacing:.01em}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{color:inherit}
+.site-header{height:76px;padding:0 clamp(20px,6vw,86px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424;background:rgba(5,5,5,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;color:#ddd;font-size:21px;font-weight:300}
+.brand-name{font-size:19px;letter-spacing:.28em;color:#d5d5d5}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#aaa;transition:.2s}
+.nav a:hover{color:#fff}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+main{min-height:75vh}
+.view{display:none;animation:appear .35s ease}
+.view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:430px;padding:82px 22px 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:500px;height:280px;background:radial-gradient(ellipse,rgba(190,190,190,.10),transparent 68%);top:20px;left:50%;transform:translateX(-50%);pointer-events:none}
+.logo-placeholder{width:112px;height:112px;border:1px solid #696969;border-radius:50%;display:grid;place-items:center;color:#c7c7c7;font-size:52px;font-weight:200;margin-bottom:22px;box-shadow:0 0 55px #ffffff0a}
+.hero h1{font-weight:300;letter-spacing:.34em;font-size:clamp(32px,6vw,54px);margin:0 0 13px 0;color:#d6d6d6}
+.tagline{font-size:11px;letter-spacing:.42em;color:#999;text-transform:uppercase}
+.hero-copy{max-width:570px;color:#999;line-height:1.8;font-size:14px;margin:28px auto 0}
+.section-wrap{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:26px 0 82px}
+.eyebrow{font-size:10px;letter-spacing:.32em;color:#8d8d8d;text-transform:uppercase;text-align:center}
+.section-title{text-align:center;font-size:clamp(23px,4vw,32px);font-weight:300;letter-spacing:.13em;margin:13px 0;color:#e0e0e0}
+.section-subtitle{text-align:center;color:#8e8e8e;font-size:13px;line-height:1.7;margin:0 auto 35px;max-width:570px}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.category-card{position:relative;min-height:190px;border:1px solid #363636;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#191919,#080808 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:25px;cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.category-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#ffffff13,transparent 48%);opacity:.8;transition:.25s}
+.category-card:hover{transform:translateY(-4px);border-color:#888;background:linear-gradient(135deg,#222,#090909)}
+.category-card>*{position:relative}
+.category-icon{font-size:25px;color:#aaa;margin-bottom:24px}
+.category-card h3{font-size:22px;font-weight:400;letter-spacing:.12em;margin:0 0 7px}
+.category-card p{font-size:12px;color:#969696;margin:0;line-height:1.5}
+.coming{display:inline-block;margin-top:10px;color:#c5c5c5;border:1px solid #555;border-radius:30px;padding:5px 10px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;width:max-content}
+.category-card.about{grid-column:1/-1;min-height:115px;flex-direction:row;align-items:center;justify-content:space-between}
+.arrow{font-size:25px;color:#aaa}
+.page-heading{padding:58px 20px 25px;text-align:center}
+.back{display:inline-flex;align-items:center;gap:8px;color:#aaa;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:27px;cursor:pointer;background:none;border:0}
+.back:hover{color:#fff}
+.page-heading h2{font-size:clamp(27px,5vw,42px);font-weight:300;letter-spacing:.18em;margin:0 0 13px}
+.page-heading p{color:#999;font-size:13px;line-height:1.7;max-width:650px;margin:0 auto}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:30px}
+.product-card{border:1px solid #333;border-radius:12px;overflow:hidden;background:#101010}
+.product-image{height:175px;background:linear-gradient(145deg,#202020,#090909);display:grid;place-items:center;color:#777;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.product-info{padding:18px}
+.product-info h3{font-size:16px;font-weight:400;margin:0 0 8px}
+.product-info p{font-size:12px;color:#999;line-height:1.65;margin:0 0 13px}
+.price{color:#d0d0d0;font-size:13px}
+.note{font-size:11px;color:#777;line-height:1.7;margin-top:22px}
+.content-panel{border:1px solid #363636;border-radius:14px;background:linear-gradient(145deg,#121212,#090909);padding:clamp(22px,4vw,38px);margin-top:28px}
+.content-panel h3{font-weight:400;font-size:21px;letter-spacing:.08em;margin:0 0 14px}
+.content-panel p{color:#a0a0a0;font-size:13px;line-height:1.85;margin:0 0 13px}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.feature{border:1px solid #303030;border-radius:9px;padding:14px;color:#bbb;font-size:12px;line-height:1.6;background:#0b0b0b}
+.feature:before{content:"— ";color:#aaa}
+.price-box{margin-top:20px;padding-top:17px;border-top:1px solid #333;color:#ccc;font-size:13px}
+.action-link{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;border:1px solid #bdbdbd;background:linear-gradient(135deg,#e2e2e2,#999);color:#090909;padding:12px 18px;border-radius:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:.2s}
+.action-link:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.example-frame{height:190px;border:1px solid #444;border-radius:10px;background:linear-gradient(135deg,#1b1b1b,#080808);display:grid;place-items:center;color:#888;letter-spacing:.16em;font-size:11px;margin:18px 0}
+.qr-placeholder{width:145px;height:145px;margin:25px auto;border:9px solid #ddd;background:repeating-conic-gradient(#ddd 0 25%,#111 0 50%) 0 0/18px 18px;position:relative}
+.qr-placeholder:after{content:"NOVAT";position:absolute;inset:42px 24px;background:#111;color:#ddd;display:grid;place-items:center;font-size:10px;letter-spacing:.15em;border:4px solid #ddd}
+.coming-soon{min-height:65vh;display:grid;place-items:center;text-align:center;padding:30px}
+.coming-soon h2{font-size:clamp(36px,8vw,76px);font-weight:200;letter-spacing:.25em;color:#d5d5d5;margin:0;text-shadow:0 0 35px #ffffff18}
+footer{border-top:1px solid #262626;padding:25px 20px;text-align:center;color:#777;font-size:10px;letter-spacing:.12em}
+@media(max-width:700px){
+ .site-header{height:66px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:#090909;border-bottom:1px solid #333;padding:18px 24px;flex-direction:column;align-items:flex-start;gap:18px}.nav.open{display:flex}
+ .hero{min-height:380px;padding-top:65px}.category-grid{grid-template-columns:1fr}.category-card{min-height:155px}.category-card.about{grid-column:auto;min-height:100px}.product-grid{grid-template-columns:1fr 1fr}.product-image{height:135px}
+}
+@media(max-width:440px){.product-grid{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.product-image{height:165px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" onclick="showView('home');return false" aria-label="NOVAT inicio">
+    <span class="brand-mark">N</span><span class="brand-name">NOVAT</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#" onclick="showView('home');closeMenu();return false">Inicio</a>
+    <a href="#" onclick="showView('nfc');closeMenu();return false">NFC</a>
+    <a href="#" onclick="showView('qr');closeMenu();return false">QR</a>
+    <a href="#" onclick="showView('web');closeMenu();return false">Páginas web</a>
+    <a href="https://novat-pages.github.io/Presentation.novat/" target="_blank" rel="noopener">Nosotros</a>
+  </nav>
+</header>
+
+<main>
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="logo-placeholder" aria-label="Espacio reservado para el logo NOVAT">N</div>
+    <h1>NOVAT</h1>
+    <div class="tagline">Tu futuro está en tu mente.</div>
+    <p class="hero-copy">Soluciones digitales para llevar tus ideas y proyectos al siguiente nivel.</p>
+  </div>
+  <div class="section-wrap">
+    <div class="eyebrow">Explora NOVAT</div>
+    <h2 class="section-title">Nuestras soluciones</h2>
+    <p class="section-subtitle">Conoce nuestras herramientas y servicios. Selecciona una categoría para descubrir más.</p>
+    <div class="category-grid">
+      <button class="category-card" onclick="showView('nfc')">
+        <span class="category-icon">◈</span><h3>NFC</h3><p>Tarjetas inteligentes para conectar tu negocio.</p>
+      </button>
+      <button class="category-card" onclick="showView('qr')">
+        <span class="category-icon">▦</span><h3>QR</h3><p>Códigos personalizados para compartir lo que quieras.</p>
+      </button>
+      <button class="category-card" onclick="showView('web')">
+        <span class="category-icon">⌘</span><h3>Páginas web</h3><p>Experiencias digitales diseñadas según tu proyecto.</p>
+      </button>
+      <button class="category-card" onclick="showView('ia')">
+        <span class="category-icon">✧</span><h3>IA</h3><p>Estamos preparando algo nuevo.</p><span class="coming">Próximamente</span>
+      </button>
+      <button class="category-card about" onclick="window.open('https://novat-pages.github.io/Presentation.novat/','_blank','noopener')">
+        <span><h3>Más sobre nosotros</h3><p>Conoce NOVAT y encuentra nuestros medios de contacto.</p></span><span class="arrow">↗</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="nfc">
+  <div class="page-heading">
+    <button class="back" onclick="showView('home')">← Volver al inicio</button>
+    <h2>Soluciones NFC</h2>
+    <p>Explora nuestras tarjetas NFC disponibles. Cada modelo tendrá su propia fotografía, descripción y precio.</p>
+  </div>
+  <div class="section-wrap">
+    <div class="product-grid">
+      <article class="product-card"><div class="product-image">Fotografía de tarjeta 01</div><div class="product-info"><h3>Tarjeta NFC — Modelo 01</h3><p>Espacio para agregar aquí la descripción, características y usos de este modelo.</p><div class="price">Precio: por agregar</div></div></article>
+      <article class="product-card"><div class="product-image">Fotografía de tarjeta 02</div><div class="product-info"><h3>Tarjeta NFC — Modelo 02</h3><p>Espacio para agregar aquí la descripción, características y usos de este modelo.</p><div class="price">Precio: por agregar</div></div></article>
+      <article class="product-card"><div class="product-image">Fotografía de tarjeta 03</div><div class="product-info"><h3>Tarjeta NFC — Modelo 03</h3><p>Espacio para agregar aquí la descripción, características y usos de este modelo.</p><div class="price">Precio: por agregar</div></div></article>
+    </div>
+    <p class="note">Los modelos, imágenes, descripciones y precios de esta sección son marcadores de posición para el boceto.</p>
+  </div>
+</section>
+
+<section class="view" id="qr">
+  <div class="page-heading">
+    <button class="back" onclick="showView('home')">← Volver al inicio</button>
+    <h2>Códigos QR personalizados</h2>
+    <p>Un código QR puede ser mucho más que un cuadrado: también puede representar la identidad de tu negocio o proyecto.</p>
+  </div>
+  <div class="section-wrap">
+    <div class="content-panel">
+      <div class="qr-placeholder" aria-label="Ejemplo gráfico de código QR"></div>
+      <h3>Diseñados para lo que necesitas</h3>
+      <p>Personalizamos tus códigos QR con colores, estilos y diseños a elección. También podemos incorporar el logo de tu negocio para integrarlo con tu identidad visual.</p>
+      <p>El QR puede dirigir a cualquier enlace o destino que solicites, siempre que sea compatible con su uso.</p>
+      <div class="feature-list">
+        <div class="feature">Colores personalizados</div><div class="feature">Diseño a elección</div>
+        <div class="feature">Incorporación de logotipo</div><div class="feature">Enlace al destino que necesites</div>
+      </div>
+      <div class="price-box"><strong>Precios:</strong> se incorporará aquí la lista de valores de los códigos QR.</div>
+      <a class="action-link" href="https://wa.me/56981462573?text=Hola%20NOVAT,%20quiero%20consultar%20por%20un%20c%C3%B3digo%20QR." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="web">
+  <div class="page-heading">
+    <button class="back" onclick="showView('home')">← Volver al inicio</button>
+    <h2>Diseño de páginas web</h2>
+    <p>Desde páginas informativas hasta experiencias personalizadas: diseñamos según las funciones y objetivos de cada proyecto.</p>
+  </div>
+  <div class="section-wrap">
+    <div class="content-panel">
+      <h3>Landing pages para menús y negocios</h3>
+      <p>Podemos crear páginas de menú para presentar productos, servicios, información y medios de contacto de forma clara y accesible.</p>
+      <div class="example-frame">ESPACIO PARA IMAGEN DE EJEMPLO</div>
+      <a class="action-link" href="https://novat-pages.github.io/Ejemplo/" target="_blank" rel="noopener">Pulsa para conocer un ejemplo ↗</a>
+    </div>
+    <div class="content-panel">
+      <h3>Páginas hechas a tu medida</h3>
+      <p>No trabajamos únicamente con páginas para negocios. También podemos desarrollar sitios para proyectos personales, portafolios, iniciativas y otras ideas.</p>
+      <p>Podemos evaluar las funciones que necesitas y construir una página en torno a ellas, según el alcance del proyecto.</p>
+      <div class="price-box"><strong>Precios:</strong> cada proyecto se cotiza según sus características, diseño, cantidad de secciones y funciones solicitadas.</div>
+      <a class="action-link" href="https://wa.me/56981462573?text=Hola%20NOVAT,%20quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener">Cotizar una página web</a>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="ia">
+  <div class="coming-soon"><h2>PRÓXIMAMENTE</h2></div>
+</section>
+</main>
+<footer>© NOVAT · TU FUTURO ESTÁ EN TU MENTE.</footer>
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target) target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function closeMenu(){document.getElementById('nav').classList.remove('open')}
+</script>
+</body>
+</html>
