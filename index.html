@@ -2,986 +2,1024 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-
-<title>NOVAT | Tu futuro está en tu mente</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --black: #050505;
-  --dark: #101010;
-  --panel: #161616;
-  --silver: #d0d0d0;
-  --white: #f2f2f2;
-  --gray: #929292;
-  --border: #333333;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'Manrope', Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-button, a {
-  font: inherit;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* HEADER */
-
-header {
-  height: 72px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(5,5,5,.96);
-  border-bottom: 1px solid #242424;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-symbol {
-  width: 36px;
-  height: 36px;
-  border: 1px solid #888;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--silver);
-  font-size: 20px;
-}
-
-.brand-name {
-  color: var(--silver);
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: 4px;
-}
-
-nav {
-  display: flex;
-  gap: 27px;
-}
-
-nav a {
-  color: #aaa;
-  font-size: 11px;
-  font-weight: 600;
-  transition: .2s;
-}
-
-nav a:hover {
-  color: white;
-}
-
-.menu-button {
-  display: none;
-  color: white;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
-}
-
-/* GENERAL */
-
-.view {
-  display: none;
-  animation: appear .3s ease;
-}
-
-.view.active {
-  display: block;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.container {
-  width: min(1050px, 90%);
-  margin: auto;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.section-heading small {
-  color: var(--gray);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.section-heading h2 {
-  font-size: 27px;
-  font-weight: 500;
-  margin: 8px 0;
-}
-
-.section-heading p {
-  color: var(--gray);
-  max-width: 550px;
-  margin: auto;
-  font-size: 13px;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 370px;
-  padding: 65px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    #25252522,
-    transparent 65%
-  );
-}
-
-.main-logo {
-    width: 115px;
-    height: 115px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 20px;
-}
-
-.hero h1 {
-  color: var(--silver);
-  font-size: 43px;
-  font-weight: 500;
-  letter-spacing: 12px;
-}
-
-.hero .slogan {
-  color: #999;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 8px;
-}
-
-.hero-description {
-  color: #999;
-  max-width: 500px;
-  margin-top: 22px;
-  font-size: 13px;
-}
-
-/* MAIN CATEGORIES */
-
-.categories {
-  padding: 15px 0 75px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.category-card {
-  min-height: 165px;
-  text-align: left;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: linear-gradient(140deg, #191919, #090909);
-  color: white;
-  transition: .25s;
-  position: relative;
-  overflow: hidden;
-}
-
-.category-card:hover {
-  border-color: #999;
-  transform: translateY(-3px);
-  background: linear-gradient(140deg, #222, #101010);
-}
-
-.category-icon {
-  color: #aaa;
-  font-size: 23px;
-  margin-bottom: 17px;
-}
-
-.category-card h3 {
-  font-size: 19px;
-  font-weight: 500;
-  margin-bottom: 5px;
-}
-
-.category-card p {
-  color: #999;
-  font-size: 12px;
-}
-
-.coming {
-  display: inline-block;
-  border: 1px solid #555;
-  border-radius: 20px;
-  padding: 3px 10px;
-  margin-top: 9px;
-  color: #bbb;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.about-card {
-  grid-column: 1 / -1;
-  min-height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.about-card h3 {
-  margin-bottom: 3px;
-}
-
-.about-arrow {
-  font-size: 24px;
-  color: #aaa;
-}
-
-/* SUBPAGES */
-
-.page-heading {
-  text-align: center;
-  padding: 42px 20px 25px;
-}
-
-.back-button {
-  background: transparent;
-  border: none;
-  color: #999;
-  font-size: 12px;
-  margin-bottom: 25px;
-  transition: .2s;
-}
-
-.back-button:hover {
-  color: white;
-}
-
-.page-heading h2 {
-  font-size: 32px;
-  font-weight: 500;
-  color: var(--silver);
-}
-
-.page-heading p {
-  color: #999;
-  max-width: 600px;
-  margin: 10px auto 0;
-  font-size: 13px;
-}
-
-.content {
-  padding-bottom: 70px;
-}
-
-.panel {
-  background: linear-gradient(145deg, #151515, #0a0a0a);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 27px;
-  margin-bottom: 17px;
-}
-
-.panel h3 {
-  font-size: 19px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-
-.panel p {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-/* NFC PRODUCTS */
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding-bottom: 65px;
-}
-
-.product-card {
-  background: var(--dark);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  overflow: hidden;
-  transition: .2s;
-}
-
-.product-card:hover {
-  border-color: #777;
-  transform: translateY(-3px);
-}
-
-.product-image {
-  height: 170px;
-  background: #191919;
-  display: grid;
-  place-items: center;
-  color: #777;
-  font-size: 11px;
-}
-
-.product-info {
-  padding: 17px;
-}
-
-.product-info h3 {
-  font-size: 15px;
-  font-weight: 500;
-  margin-bottom: 7px;
-}
-
-.product-info p {
-  font-size: 12px;
-  color: #999;
-}
-
-.price {
-  display: block;
-  margin-top: 12px;
-  color: var(--silver);
-  font-weight: 600;
-}
-
-/* QR */
-
-.qr-illustration {
-  width: 150px;
-  height: 150px;
-  margin: 10px auto 25px;
-  padding: 12px;
-  background: #eee;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-}
-
-.qr-illustration svg {
-  width: 100%;
-  height: 100%;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.feature {
-  background: #0b0b0b;
-  border: 1px solid #303030;
-  border-radius: 7px;
-  padding: 13px;
-  color: #bbb;
-  font-size: 12px;
-}
-
-/* BUTTONS */
-
-.action {
-  display: inline-block;
-  background: linear-gradient(135deg, #dedede, #a9a9a9);
-  color: #080808;
-  padding: 11px 18px;
-  border-radius: 6px;
-  margin-top: 15px;
-  font-size: 11px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.action:hover {
-  filter: brightness(1.15);
-  transform: translateY(-2px);
-}
-
-/* WEB EXAMPLE */
-
-.example-image {
-  height: 190px;
-  background: linear-gradient(135deg, #222, #090909);
-  border: 1px solid #383838;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  color: #888;
-  margin: 20px 0;
-  font-size: 11px;
-}
-
-/* AI */
-
-.coming-soon {
-  min-height: 70vh;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-
-.coming-soon h2 {
-  font-size: clamp(35px, 8vw, 70px);
-  font-weight: 500;
-  letter-spacing: 7px;
-  color: var(--silver);
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid #282828;
-  text-align: center;
-  padding: 25px;
-  color: #777;
-  font-size: 10px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 700px) {
-
-  header {
-    height: 65px;
-    padding: 0 5%;
-  }
-
-  .menu-button {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    padding: 22px;
-    background: #090909;
-    border-bottom: 1px solid #333;
-    flex-direction: column;
-    gap: 19px;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  .hero {
-    min-height: 330px;
-  }
-
-  .hero h1 {
-    font-size: 35px;
-  }
-
-  .category-card {
-    min-height: 145px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 440px) {
-
-  .category-grid,
-  .product-grid,
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .about-card {
-    grid-column: auto;
-  }
-
-  .product-image {
-    height: 190px;
-  }
-
-  .page-heading h2 {
-    font-size: 26px;
-  }
-
-}
-  .brand-logo {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-    display: block;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>NOVAT | Tu futuro está en tu mente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #101010;
+      --panel: #151515;
+      --silver: #b9b9b9;
+      --white: #f5f5f5;
+      --gray: #929292;
+      --border: rgba(255,255,255,0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+      min-height: 100vh;
+    }
+
+    button, a {
+      font-family: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      width: 100%;
+      height: 76px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: auto;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+    }
+
+    .brand img {
+      width: 39px;
+      height: 39px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: color .25s;
+    }
+
+    nav button:hover {
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* GENERAL */
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 25px;
+      min-height: 75vh;
+    }
+
+    .view {
+      display: none;
+      animation: appear .45s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      color: var(--silver);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* HOME HERO */
+
+    .hero {
+      min-height: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 45px 15px 30px;
+    }
+
+    .hero-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 18px rgba(255,255,255,.08));
+    }
+
+    .hero h1 {
+      font-size: clamp(37px, 7vw, 64px);
+      font-weight: 800;
+      letter-spacing: 10px;
+      margin-bottom: 5px;
+    }
+
+    .hero-slogan {
+      color: var(--silver);
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero-description {
+      max-width: 490px;
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* CATEGORY SECTION */
+
+    .section-heading {
+      text-align: center;
+      margin: 0 auto 28px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+      padding-bottom: 65px;
+    }
+
+    .category-card {
+      min-height: 165px;
+      padding: 23px;
+      background: linear-gradient(145deg, #191919, #101010);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .25s, border-color .25s, background .25s;
+      overflow: hidden;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.35);
+      background: #1b1b1b;
+    }
+
+    .category-icon {
+      font-size: 24px;
+      color: var(--silver);
+      margin-bottom: 15px;
+    }
+
+    .category-card h3 {
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .category-card p {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    /* NFC HOME CARD */
+
+    .nfc-category-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .category-card-image {
+      width: 100%;
+      height: 145px;
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .category-card-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .nfc-category-card:hover .category-card-image img {
+      transform: scale(1.04);
+    }
+
+    .category-card-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, #111 0%, transparent 15%, transparent 85%, #111 100%),
+        linear-gradient(to bottom, transparent 45%, #151515 100%);
+    }
+
+    .category-card-content {
+      padding: 14px 22px 20px;
+    }
+
+    .category-card-content .category-icon {
+      margin-bottom: 7px;
+    }
+
+    /* PAGE HEADINGS */
+
+    .page-heading {
+      text-align: center;
+      padding: 55px 15px 35px;
+    }
+
+    .page-heading h1 {
+      font-size: clamp(27px, 5vw, 39px);
+      letter-spacing: 3px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .page-heading p {
+      color: var(--gray);
+      max-width: 580px;
+      margin: auto;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--silver);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 28px;
+    }
+
+    .back-button:hover {
+      color: white;
+    }
+
+    /* NFC PRODUCTS */
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      padding-bottom: 70px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #171717, #101010);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.3);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, #151515 0%, transparent 12%, transparent 88%, #151515 100%),
+        linear-gradient(to bottom, transparent 65%, #171717 100%);
+    }
+
+    .product-info {
+      padding: 18px 20px 22px;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .product-description {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.8;
+      min-height: 78px;
+      margin-bottom: 17px;
+    }
+
+    .product-prices {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .old-price {
+      color: #777;
+      font-size: 11px;
+      text-decoration: line-through;
+    }
+
+    .current-price {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* OTHER SECTIONS */
+
+    .simple-section {
+      max-width: 850px;
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+
+    .info-panel {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: linear-gradient(145deg, #171717, #101010);
+      margin-bottom: 20px;
+    }
+
+    .info-panel h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .info-panel p {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .qr-illustration {
+      width: 150px;
+      height: 150px;
+      margin: 20px auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 75px;
+      color: var(--silver);
+    }
+
+    .example-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 20px;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background .2s;
+    }
+
+    .example-link:hover {
+      background: #252525;
+    }
+
+    .coming-soon {
+      text-align: center;
+      padding: 75px 15px 100px;
+    }
+
+    .coming-soon .category-icon {
+      font-size: 45px;
+    }
+
+    .coming-soon h2 {
+      font-size: 25px;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .coming-soon p {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      color: #707070;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    footer strong {
+      color: var(--silver);
+      letter-spacing: 3px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 650px) {
+      .header-inner {
+        padding: 0 17px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: #101010;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav button {
+        text-align: left;
+        padding: 7px;
+      }
+
+      main {
+        padding: 0 16px;
+      }
+
+      .hero {
+        min-height: 340px;
+        padding-top: 35px;
+      }
+
+      .hero-logo {
+        width: 85px;
+        height: 85px;
+      }
+
+      .hero h1 {
+        letter-spacing: 7px;
+      }
+
+      .category-grid {
+        gap: 12px;
+      }
+
+      .category-card {
+        padding: 17px;
+        min-height: 155px;
+      }
+
+      .nfc-category-card {
+        padding: 0;
+      }
+
+      .category-card-image {
+        height: 105px;
+      }
+
+      .category-card-content {
+        padding: 12px 15px 16px;
+      }
+
+      .category-card h3 {
+        font-size: 14px;
+      }
+
+      .category-card p {
+        font-size: 10px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .product-image {
+        height: 205px;
+      }
+
+      .product-description {
+        min-height: auto;
+      }
+
+      .page-heading {
+        padding-top: 40px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
+  <header>
+    <div class="header-inner">
 
-  <a class="brand" href="#home">
-    <img src="Novatpg.png" alt="NOVAT" class="brand-logo">
-<span class="brand-name">NOVAT</span>
-  </a>
+      <button class="brand" onclick="showView('home')" aria-label="Ir al inicio">
+        <img src="Novatpg.png" alt="Logo NOVAT">
+        <span class="brand-name">NOVAT</span>
+      </button>
 
-  <button class="menu-button" onclick="toggleMenu()">☰</button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">
+        ☰
+      </button>
 
-  <nav id="nav">
-    <a href="#home">Inicio</a>
-    <a href="#nfc">NFC</a>
-    <a href="#qr">QR</a>
-    <a href="#web">Páginas web</a>
-    <a href="https://novat-pages.github.io/Presentation.novat/" target="_blank">Nosotros</a>
-  </nav>
+      <nav id="mainNav">
+        <button onclick="showView('home')">INICIO</button>
+        <button onclick="showView('nfc')">NFC</button>
+        <button onclick="showView('qr')">CÓDIGOS QR</button>
+        <button onclick="showView('web')">PÁGINAS WEB</button>
+        <button onclick="showView('ia')">IA</button>
+      </nav>
 
-</header>
-
-<main>
-
-<!-- INICIO -->
-
-<section class="view active" id="home">
-
-  <div class="hero">
-
-    <img
-    src="Novatpg.png"
-    alt="Logo NOVAT"
-    class="main-logo"
->
-
-    <h1>NOVAT</h1>
-
-    <div class="slogan">
-      TU FUTURO ESTÁ EN TU MENTE.
     </div>
+  </header>
 
-    <p class="hero-description">
-      Soluciones digitales para llevar tus ideas
-      y proyectos al siguiente nivel.
-    </p>
+  <main>
 
-  </div>
+    <!-- INICIO -->
 
-  <div class="container categories">
+    <section class="view active" id="home">
 
-    <div class="section-heading">
-      <small>EXPLORA NOVAT</small>
-      <h2>Nuestras soluciones</h2>
-      <p>
-        Descubre nuestras herramientas y servicios.
-        Selecciona una categoría para conocer más.
-      </p>
-    </div>
+      <div class="hero">
+        <img class="hero-logo" src="Novatpg.png" alt="NOVAT">
+        <h1>NOVAT</h1>
+        <p class="hero-slogan">TU FUTURO ESTÁ EN TU MENTE.</p>
+        <p class="hero-description">
+          Soluciones digitales para llevar tus ideas y proyectos
+          al siguiente nivel.
+        </p>
+      </div>
 
-    <div class="category-grid">
+      <div class="section-heading">
+        <p class="eyebrow">DESCUBRE LO QUE PODEMOS HACER</p>
+        <h2>EXPLORA NOVAT</h2>
+        <p>Encuentra la solución que tu negocio necesita.</p>
+      </div>
 
-      <button class="category-card" onclick="showView('nfc')">
-        <div class="category-icon">◈</div>
-        <h3>NFC</h3>
-        <p>Tarjetas inteligentes para conectar tu negocio.</p>
-      </button>
+      <div class="category-grid">
 
-      <button class="category-card" onclick="showView('qr')">
-        <div class="category-icon">▦</div>
-        <h3>QR</h3>
-        <p>Códigos personalizados para compartir lo que quieras.</p>
-      </button>
+        <!-- NFC: LA FOTO DE PORTADA ESTÁ AQUÍ -->
 
-      <button class="category-card" onclick="showView('web')">
-        <div class="category-icon">⌘</div>
-        <h3>Páginas web</h3>
-        <p>Experiencias digitales diseñadas para cada proyecto.</p>
-      </button>
+        <button class="category-card nfc-category-card" onclick="showView('nfc')">
+          <div class="category-card-image">
+            <img src="NFC.jpg" alt="Productos y tarjetas NFC de NOVAT">
+          </div>
+          <div class="category-card-content">
+            <div class="category-icon">◈</div>
+            <h3>NFC</h3>
+            <p>Tarjetas inteligentes para conectar tu negocio.</p>
+          </div>
+        </button>
 
-      <button class="category-card" onclick="showView('ia')">
-        <div class="category-icon">✧</div>
-        <h3>IA</h3>
-        <p>Nuevas soluciones en desarrollo.</p>
-        <span class="coming">PRÓXIMAMENTE</span>
-      </button>
+        <!-- QR -->
 
-      <button class="category-card about-card"
-        onclick="window.open('https://novat-pages.github.io/Presentation.novat/','_blank')">
+        <button class="category-card" onclick="showView('qr')">
+          <div class="category-icon">▦</div>
+          <h3>CÓDIGOS QR</h3>
+          <p>Facilita el acceso a información y servicios mediante códigos QR.</p>
+        </button>
 
-        <div>
-          <h3>Más sobre nosotros</h3>
-          <p>Conoce NOVAT y nuestros medios de contacto.</p>
+        <!-- PÁGINAS WEB -->
+
+        <button class="category-card" onclick="showView('web')">
+          <div class="category-icon">⌘</div>
+          <h3>PÁGINAS WEB</h3>
+          <p>Presencia digital para mostrar tu negocio al mundo.</p>
+        </button>
+
+        <!-- INTELIGENCIA ARTIFICIAL -->
+
+        <button class="category-card" onclick="showView('ia')">
+          <div class="category-icon">✧</div>
+          <h3>INTELIGENCIA ARTIFICIAL</h3>
+          <p>Nuevas posibilidades para impulsar tus proyectos.</p>
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- CATÁLOGO NFC -->
+
+    <section class="view" id="nfc">
+
+      <div class="page-heading">
+        <p class="eyebrow">TECNOLOGÍA NFC</p>
+        <h1>SOLUCIONES NFC</h1>
+        <p>
+          Conecta tu negocio con tarjetas inteligentes.
+          Soluciones prácticas para facilitar la interacción con tus clientes.
+        </p>
+        <button class="back-button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
+      </div>
+
+      <!-- IMPORTANTE:
+           NFC.jpg NO SE REPITE AQUÍ.
+           El catálogo comienza directamente con los productos. -->
+
+      <div class="products-grid">
+
+        <!-- PRODUCTO 1 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC2.jpg" alt="Tarjeta de reseñas NFC acrílica con QR">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC acrílica + QR</h3>
+            <p class="product-description">
+              Clásica tarjeta NFC acrílica con chip NTAG215 + QR.
+              Se entrega programada con su sección de reseñas de Google Maps,
+              ideal para mesas lisas.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$40.000</span>
+              <span class="current-price">$21.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 2 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC3.jpg" alt="Tarjeta NFC acrílica adhesiva con QR">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC acrílica adhesiva + QR</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 + QR plana y adhesiva. Se entrega programada
+              con la sección de reseñas de su negocio, tanto el NFC como el QR.
+              Al ser adhesiva se puede pegar tanto en mesones como en paredes.
+              Ideal para superficies lisas.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$25.000</span>
+              <span class="current-price">$14.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 3 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC4.jpg" alt="Tarjeta de reseñas NFC plástica adhesiva">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC plástica adhesiva</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG213 ideal para superficies lisas o con ligeras
+              adulteraciones. Al ser plástica es ligeramente más moldeable.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$25.000</span>
+              <span class="current-price">$12.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 4 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC5.jpg" alt="Tarjeta NFC tamaño tarjeta convencional">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta de reseñas NFC tamaño tarjeta</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 tamaño tarjeta convencional.
+              Ideal para mesas en restaurantes, escritorios o exposiciones de negocio.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$16.990</span>
+              <span class="current-price">$9.990</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCTO 5 -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="NFC6.jpg" alt="Tarjeta NFC negra para billetera">
+          </div>
+          <div class="product-info">
+            <h3>Tarjeta NFC negra de billetera</h3>
+            <p class="product-description">
+              Tarjeta NFC NTAG215 ideal para llevar en billetera, capaz de
+              almacenar información digital. Ideal para usar como tarjeta
+              de información personal, guardar ubicaciones, texto, etc.
+            </p>
+            <div class="product-prices">
+              <span class="old-price">$16.990</span>
+              <span class="current-price">$9.990</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- CÓDIGOS QR -->
+
+    <section class="view" id="qr">
+
+      <div class="page-heading">
+        <p class="eyebrow">ACCESO RÁPIDO</p>
+        <h1>SOLUCIONES QR</h1>
+        <p>
+          Simplifica la manera en que tus clientes acceden a la información
+          de tu negocio.
+        </p>
+        <button class="back-button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
+      </div>
+
+      <div class="simple-section">
+
+        <div class="info-panel">
+          <div class="qr-illustration">▦</div>
+          <h2>Tu negocio, a un escaneo de distancia.</h2>
+          <p>
+            Los códigos QR permiten compartir información de manera rápida
+            y sencilla. Facilita el acceso a tus enlaces, servicios y datos
+            importantes.
+          </p>
         </div>
 
-        <span class="about-arrow">↗</span>
-
-      </button>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- NFC -->
-
-<section class="view" id="nfc">
-
-  <div class="page-heading">
-
-    <button class="back-button" onclick="showView('home')">
-      ← Volver al inicio
-    </button>
-
-    <h2>Soluciones NFC</h2>
-
-    <p>
-      Descubre nuestras tarjetas inteligentes
-      y encuentra el modelo que necesitas.
-    </p>
-
-  </div>
-
-  <div class="container product-grid">
-
-    <article class="product-card">
-      <div class="product-image">IMAGEN NFC 01</div>
-      <div class="product-info">
-        <h3>Tarjeta NFC 01</h3>
-        <p>Descripción pendiente de incorporar.</p>
-        <span class="price">Precio por definir</span>
       </div>
-    </article>
-
-    <article class="product-card">
-      <div class="product-image">IMAGEN NFC 02</div>
-      <div class="product-info">
-        <h3>Tarjeta NFC 02</h3>
-        <p>Descripción pendiente de incorporar.</p>
-        <span class="price">Precio por definir</span>
-      </div>
-    </article>
-
-    <article class="product-card">
-      <div class="product-image">IMAGEN NFC 03</div>
-      <div class="product-info">
-        <h3>Tarjeta NFC 03</h3>
-        <p>Descripción pendiente de incorporar.</p>
-        <span class="price">Precio por definir</span>
-      </div>
-    </article>
-
-  </div>
-
-</section>
+    </section>
 
 
-<!-- QR -->
+    <!-- PÁGINAS WEB -->
 
-<section class="view" id="qr">
+    <section class="view" id="web">
 
-  <div class="page-heading">
-
-    <button class="back-button" onclick="showView('home')">
-      ← Volver al inicio
-    </button>
-
-    <h2>Códigos QR</h2>
-
-    <p>
-      Diseños personalizados para conectar
-      tus clientes con cualquier destino digital.
-    </p>
-
-  </div>
-
-  <div class="container content">
-
-    <div class="panel">
-
-      <div class="qr-illustration">
-
-        <svg viewBox="0 0 21 21" aria-label="Diseño QR ilustrativo">
-          <rect width="21" height="21" fill="#eee"/>
-          <path fill="#111" d="
-          M1 1h7v7H1z
-          M13 1h7v7h-7z
-          M1 13h7v7H1z
-          M10 1h2v2h-2z
-          M9 5h3v2H9z
-          M10 9h2v2h-2z
-          M13 9h2v2h-2z
-          M17 9h3v2h-3z
-          M9 13h2v2H9z
-          M12 12h2v2h-2z
-          M15 13h2v2h-2z
-          M10 16h2v2h-2z
-          M13 17h2v3h-2z
-          M17 16h3v2h-3z"/>
-          <path fill="#eee" d="
-          M2 2h5v5H2z
-          M14 2h5v5h-5z
-          M2 14h5v5H2z"/>
-          <path fill="#111" d="
-          M3 3h3v3H3z
-          M15 3h3v3h-3z
-          M3 15h3v3H3z"/>
-        </svg>
-
+      <div class="page-heading">
+        <p class="eyebrow">PRESENCIA DIGITAL</p>
+        <h1>PÁGINAS WEB</h1>
+        <p>
+          Dale a tu negocio un espacio propio en internet.
+          Presenta tus servicios y conecta con nuevos clientes.
+        </p>
+        <button class="back-button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
       </div>
 
-      <h3>Personalizamos tus códigos QR</h3>
+      <div class="simple-section">
 
-      <p>
-        Creamos códigos QR con colores, diseños
-        y estilos personalizados, adaptados a
-        la identidad visual de tu negocio o proyecto.
-      </p>
-
-      <p>
-        Incluso podemos incorporar tu propio logotipo
-        para conseguir un resultado más representativo.
-      </p>
-
-      <div class="features">
-
-        <div class="feature">Colores personalizados</div>
-        <div class="feature">Diseños a elección</div>
-        <div class="feature">Incorporación de logotipos</div>
-        <div class="feature">Enlaces al destino solicitado</div>
+        <div class="info-panel">
+          <h2>Tu negocio merece estar en internet.</h2>
+          <p>
+            Creamos páginas web adaptadas a las necesidades de tu negocio,
+            con una presentación moderna y accesible desde distintos dispositivos.
+          </p>
+          <a class="example-link"
+             href="https://novat-pages.github.io/Ejemplo/"
+             target="_blank"
+             rel="noopener noreferrer">
+            VER EJEMPLO
+          </a>
+        </div>
 
       </div>
-
-      <p style="margin-top:22px">
-        <strong>Precios:</strong>
-        aquí incorporaremos los valores de nuestros QR.
-      </p>
-
-      <a class="action"
-        href="https://wa.me/56981462573?text=Hola%20NOVAT,%20quiero%20consultar%20por%20un%20QR."
-        target="_blank">
-        Consultar por WhatsApp
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
+    </section>
 
 
-<!-- PAGINAS WEB -->
+    <!-- INTELIGENCIA ARTIFICIAL -->
 
-<section class="view" id="web">
+    <section class="view" id="ia">
 
-  <div class="page-heading">
-
-    <button class="back-button" onclick="showView('home')">
-      ← Volver al inicio
-    </button>
-
-    <h2>Páginas web</h2>
-
-    <p>
-      Desarrollamos páginas adaptadas a las necesidades,
-      objetivos y funciones de cada proyecto.
-    </p>
-
-  </div>
-
-  <div class="container content">
-
-    <div class="panel">
-
-      <h3>Landing pages para negocios</h3>
-
-      <p>
-        Creamos páginas para presentar menús,
-        productos, servicios e información comercial
-        de forma organizada y accesible.
-      </p>
-
-      <div class="example-image">
-        IMAGEN DE EJEMPLO PENDIENTE
+      <div class="page-heading">
+        <p class="eyebrow">NUEVAS TECNOLOGÍAS</p>
+        <h1>INTELIGENCIA ARTIFICIAL</h1>
+        <p>
+          Descubre nuevas posibilidades para optimizar y transformar
+          la manera de trabajar.
+        </p>
+        <button class="back-button" onclick="showView('home')">
+          ← VOLVER AL INICIO
+        </button>
       </div>
 
-      <a class="action"
-        href="https://novat-pages.github.io/Ejemplo/"
-        target="_blank">
-        Pulsa para conocer un ejemplo ↗
-      </a>
+      <div class="coming-soon">
+        <div class="category-icon">✧</div>
+        <h2>PRÓXIMAMENTE</h2>
+        <p>Estamos preparando nuevas soluciones para ti.</p>
+      </div>
 
-    </div>
+    </section>
 
-    <div class="panel">
-
-      <h3>Páginas personalizadas</h3>
-
-      <p>
-        No desarrollamos exclusivamente páginas para
-        negocios. También podemos crear sitios para
-        proyectos personales, portafolios e iniciativas.
-      </p>
-
-      <p>
-        Diseñamos las funciones y características
-        según lo que cada cliente necesite.
-      </p>
-
-      <p>
-        <strong>Precios:</strong> cada proyecto se cotiza
-        considerando su diseño, complejidad, cantidad
-        de secciones y funciones solicitadas.
-      </p>
-
-      <a class="action"
-        href="https://wa.me/56981462573?text=Hola%20NOVAT,%20quiero%20cotizar%20una%20p%C3%A1gina%20web."
-        target="_blank">
-        Cotizar página web
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
+  </main>
 
 
-<!-- IA -->
+  <!-- FOOTER -->
 
-<section class="view" id="ia">
-
-  <div class="coming-soon">
-    <h2>PRÓXIMAMENTE</h2>
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-  © NOVAT · TU FUTURO ESTÁ EN TU MENTE.
-</footer>
+  <footer>
+    <p><strong>NOVAT</strong></p>
+    <p style="margin-top: 9px;">TU FUTURO ESTÁ EN TU MENTE.</p>
+    <p style="margin-top: 15px;">© 2026 NOVAT. TODOS LOS DERECHOS RESERVADOS.</p>
+  </footer>
 
 
-<script>
+  <!-- JAVASCRIPT -->
 
-// SECCIONES Y NAVEGACIÓN
+  <script>
+    const views = [
+      'home',
+      'nfc',
+      'qr',
+      'web',
+      'ia'
+    ];
 
-const views = ['home', 'nfc', 'qr', 'web', 'ia'];
+    function renderView(viewName) {
+      if (!views.includes(viewName)) {
+        viewName = 'home';
+      }
 
-function renderView(id) {
+      document.querySelectorAll('.view').forEach(view => {
+        view.classList.remove('active');
+      });
 
-  const safeId = views.includes(id) ? id : 'home';
+      const selectedView = document.getElementById(viewName);
 
-  document.querySelectorAll('.view').forEach(section => {
-    section.classList.remove('active');
-  });
+      if (selectedView) {
+        selectedView.classList.add('active');
+      }
 
-  document.getElementById(safeId).classList.add('active');
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
 
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
+      closeMenu();
+    }
 
-}
+    function showView(viewName) {
+      renderView(viewName);
 
-// Navegar conservando el historial del navegador.
+      history.pushState(
+        { view: viewName },
+        '',
+        '#' + viewName
+      );
+    }
 
-function showView(id) {
+    function toggleMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
 
-  if (!views.includes(id)) return;
+    function closeMenu() {
+      document.getElementById('mainNav').classList.remove('open');
+    }
 
-  if (location.hash !== '#' + id) {
-    history.pushState({ view: id }, '', '#' + id);
-  }
+    window.addEventListener('popstate', () => {
+      const viewName = window.location.hash.replace('#', '') || 'home';
+      renderView(viewName);
+    });
 
-  renderView(id);
-  closeMenu();
-
-}
-
-// Flecha atrás del teléfono y navegador.
-
-window.addEventListener('popstate', () => {
-
-  const id = location.hash.replace('#', '') || 'home';
-
-  renderView(id);
-
-});
-
-// Permite abrir directamente una sección mediante su URL.
-
-window.addEventListener('DOMContentLoaded', () => {
-
-  const id = location.hash.replace('#', '') || 'home';
-
-  renderView(id);
-
-});
-
-// MENÚ MÓVIL
-
-function toggleMenu() {
-
-  document.getElementById('nav').classList.toggle('open');
-
-}
-
-function closeMenu() {
-
-  document.getElementById('nav').classList.remove('open');
-
-}
-
-</script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialView = window.location.hash.replace('#', '') || 'home';
+      renderView(initialView);
+    });
+  </script>
 
 </body>
 </html>
