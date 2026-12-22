@@ -662,19 +662,16 @@
   text-decoration: none;
     }
   }
-    .qr-product-image {
-  width: min(100%, 300px);
-  margin: 20px auto 28px;
+    .qr-category-card {
+  padding: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
 }
 
-.qr-product-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 10px;
+.qr-category-card:hover .category-card-image img {
+  transform: scale(1.04);
 }
   </style>
 </head>
