@@ -688,7 +688,79 @@
   object-fit: contain;
   border-radius: 10px;
 }
+    
+.qr-features {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
 
+.qr-features li {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.qr-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #aaa;
+}
+
+.qr-price {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0;
+}
+
+.qr-old-price {
+  color: #777;
+  text-decoration: line-through;
+  font-size: 17px;
+}
+
+.qr-current-price {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.qr-nfc-offer {
+  margin-top: 25px;
+  padding: 20px;
+  background: #151515;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.qr-nfc-offer h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.qr-nfc-offer p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.qr-nfc-offer strong {
+  display: block;
+  font-size: 25px;
+  color: #fff;
+}
+
+.qr-nfc-offer span {
+  display: block;
+  color: var(--gray);
+  font-size: 11px;
+  margin-top: 4px;
+}
   </style>
 </head>
 
@@ -941,17 +1013,45 @@
 
       <div class="simple-section">
 
-        <div class="info-panel">
-          <div class="qr-product-image">
-  <img src="Qrpg.png" alt="Código QR de NOVAT">
-          </div>
-          <h2>Tu negocio, a un escaneo de distancia.</h2>
-          <p>
-            Los códigos QR permiten compartir información de manera rápida
-            y sencilla. Facilita el acceso a tus enlaces, servicios y datos
-            importantes.
-          </p>
-        </div>
+        
+<div class="info-panel">
+  <div class="qr-product-image">
+    <img src="Qrpg.png" alt="Código QR personalizado de NOVAT">
+  </div>
+
+  <h2>Códigos QR personalizados</h2>
+
+  <p>
+    Diseñamos códigos QR únicos y adaptados a la identidad visual
+    de tu negocio. Personalizamos cada detalle para que tu QR
+    no sea solamente funcional, sino también parte de tu marca.
+  </p>
+
+  <ul class="qr-features">
+    <li>Colores completamente personalizados.</li>
+    <li>Degradados y efectos difuminados.</li>
+    <li>Incorporación de tu logo en el centro.</li>
+    <li>Enlace o dirección de destino a tu elección.</li>
+    <li>Entrega digital en formato PNG.</li>
+  </ul>
+
+  <div class="qr-price">
+    <span class="qr-old-price">$10.000</span>
+    <span class="qr-current-price">$4.990</span>
+  </div>
+
+  <div class="qr-nfc-offer">
+    <h3>¿Quieres llevarlo más allá?</h3>
+    <p>
+      También podemos incorporar un chip NFC a tu solución QR,
+      permitiendo que tus clientes accedan a tu contenido
+      mediante un escaneo o acercando su dispositivo.
+    </p>
+    <strong>$5.990</strong>
+    <span>Instalación de chip NFC adicional.</span>
+  </div>
+</div>
+
 
       </div>
     </section>
