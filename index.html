@@ -835,6 +835,87 @@
   color: #b9b9b9;
   font-weight: 800;
 }
+    /* IA HOME CARD */
+
+.ia-category-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.ia-category-card:hover .category-card-image img {
+  transform: scale(1.04);
+}
+    /* IA COMING SOON ANIMATION */
+
+.ia-coming-soon .ia-symbol {
+  font-size: 48px;
+  color: var(--silver);
+  margin-bottom: 18px;
+  animation: iaFloat 3s ease-in-out infinite;
+}
+
+.ia-coming-soon h2 {
+  animation: iaAppear 1s ease both;
+  letter-spacing: 5px;
+}
+
+.ia-coming-soon p {
+  animation: iaAppear 1s ease .25s both;
+}
+
+.ia-loading-line {
+  width: 100px;
+  height: 2px;
+  margin: 25px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b9b9b9,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: iaLine 2s ease-in-out infinite;
+}
+
+@keyframes iaFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .65;
+  }
+  50% {
+    transform: translateY(-9px);
+    opacity: 1;
+  }
+}
+
+@keyframes iaAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iaLine {
+  0% {
+    background-position: 100% 0;
+    opacity: .4;
+  }
+  50% {
+    background-position: 0 0;
+    opacity: 1;
+  }
+  100% {
+    background-position: 100% 0;
+    opacity: .4;
+  }
+}
 
   </style>
 </head>
@@ -930,10 +1011,15 @@
 
         <!-- INTELIGENCIA ARTIFICIAL -->
 
-        <button class="category-card" onclick="showView('ia')">
-          <div class="category-icon">✧</div>
-          <h3>INTELIGENCIA ARTIFICIAL</h3>
-          <p>Nuevas posibilidades para impulsar tus proyectos.</p>
+        <button class="category-card ia-category-card" onclick="showView('ia')">
+  <div class="category-card-image">
+    <img src="ia.png" alt="Inteligencia artificial de NOVAT">
+  </div>
+  <div class="category-card-content">
+    <div class="category-icon">✧</div>
+    <h3>INTELIGENCIA ARTIFICIAL</h3>
+    <p>Soluciones tecnológicas impulsadas por inteligencia artificial.</p>
+  </div>
         </button>
         <a class="category-card about-card"
    href="https://novat-pages.github.io/Presentation.novat/"
@@ -1263,10 +1349,11 @@
         </button>
       </div>
 
-      <div class="coming-soon">
-        <div class="category-icon">✧</div>
-        <h2>PRÓXIMAMENTE</h2>
-        <p>Estamos preparando nuevas soluciones para ti.</p>
+      <div class="coming-soon ia-coming-soon">
+  <div class="ia-symbol">✧</div>
+  <h2>PRÓXIMAMENTE</h2>
+  <p>Estamos preparando nuevas soluciones para ti.</p>
+  <div class="ia-loading-line"></div>
       </div>
 
     </section>
