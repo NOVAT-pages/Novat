@@ -774,6 +774,68 @@
   font-size: 11px;
   margin-top: 4px;
 }
+    
+/* WEB PAGE SECTION */
+
+.web-example-image {
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1;
+  margin: 20px auto 18px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.web-example-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.web-example-button {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 30px;
+  padding: 13px 30px;
+  background: #b9b9b9;
+  color: #080808;
+  border: 1px solid #d0d0d0;
+  border-radius: 7px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  transition: background .25s, transform .25s;
+}
+
+.web-example-button:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.web-features {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 28px;
+}
+
+.web-features li {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+  padding: 6px 0 6px 22px;
+  position: relative;
+}
+
+.web-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #b9b9b9;
+  font-weight: 800;
+}
+
   </style>
 </head>
 
@@ -1079,33 +1141,107 @@
 
     <section class="view" id="web">
 
-      <div class="page-heading">
-        <p class="eyebrow">PRESENCIA DIGITAL</p>
-        <h1>PÁGINAS WEB</h1>
-        <p>
-          Dale a tu negocio un espacio propio en internet.
-          Presenta tus servicios y conecta con nuevos clientes.
-        </p>
-        <button class="back-button" onclick="showView('home')">
-          ← VOLVER AL INICIO
-        </button>
-      </div>
+      
+<div class="page-heading">
+  <span class="eyebrow">SOLUCIONES DIGITALES</span>
+  <h1>PÁGINAS WEB PERSONALIZADAS</h1>
+  <p>
+    Creamos páginas web adaptadas a tus ideas, necesidades y objetivos.
+    Cada proyecto se desarrolla según lo que quieras transmitir o mostrar.
+  </p>
+  <button class="back-button" onclick="showView('home')">
+    ← VOLVER
+  </button>
+</div>
 
-      <div class="simple-section">
+<div class="simple-section">
 
-        <div class="info-panel">
-          <h2>Tu negocio merece estar en internet.</h2>
-          <p>
-            Creamos páginas web adaptadas a las necesidades de tu negocio,
-            con una presentación moderna y accesible desde distintos dispositivos.
-          </p>
-          <a class="example-link"
-             href="https://novat-pages.github.io/Ejemplo/"
-             target="_blank"
-             rel="noopener noreferrer">
-            VER EJEMPLO
-          </a>
-        </div>
+  <div class="info-panel">
+
+    <div class="web-example-image">
+      <img src="web.png" alt="Ejemplo de página web desarrollada por NOVAT">
+    </div>
+
+    <a
+      href="https://novat-pages.github.io/Ejemplo/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="web-example-button">
+      VER EJEMPLO
+    </a>
+
+    <h2>Una página, infinitas posibilidades</h2>
+
+    <p>
+      En NOVAT desarrollamos páginas web personalizadas según lo que
+      necesites. No trabajamos con un único formato: podemos crear
+      desde páginas informativas sencillas hasta presentaciones
+      digitales con diferentes apartados, diseños y funcionalidades.
+    </p>
+
+    <ul class="web-features">
+      <li>Páginas de presentación para negocios y emprendimientos.</li>
+      <li>Páginas de información personal, perfiles y portafolios.</li>
+      <li>Menús digitales y catálogos informativos.</li>
+      <li>Páginas informativas sobre proyectos, servicios o productos.</li>
+      <li>Presentaciones digitales con contenido y diseño a elección.</li>
+      <li>Otras ideas y propuestas que podamos desarrollar según tus necesidades.</li>
+    </ul>
+
+    <h2>¿Cómo desarrollamos tu página?</h2>
+
+    <p>
+      Trabajamos principalmente con HTML y CSS, tecnologías que nos
+      permiten construir la estructura y el diseño visual de cada
+      página. Cuando el proyecto lo requiere, también incorporamos
+      JavaScript para añadir interacciones y funcionalidades.
+    </p>
+
+    <p>
+      Podemos personalizar colores, tipografías, imágenes, secciones,
+      botones, enlaces, animaciones y otros elementos para conseguir
+      un resultado acorde con lo que tienes en mente.
+    </p>
+
+    <h2>Precios y desarrollo</h2>
+
+    <p>
+      El precio inicial de una página web es de $19.990.
+      El valor final puede aumentar dependiendo de la cantidad
+      de secciones, elementos, personalizaciones y funcionalidades
+      que requiera el proyecto.
+    </p>
+
+    <p>
+      Antes de comenzar, conversamos contigo sobre la idea,
+      definimos lo que incluirá la página y acordamos el precio
+      final desde un principio. También podemos organizar los pagos
+      progresivamente, según las etapas del desarrollo.
+    </p>
+
+    <p>
+      Durante el proceso te compartimos avances para que puedas
+      revisar el resultado, indicarnos qué deseas modificar y
+      solicitar ajustes antes de finalizar el proyecto.
+    </p>
+
+    <h2>Alcance del servicio</h2>
+
+    <p>
+      Actualmente desarrollamos páginas web que presentan y muestran
+      información, contenido y funcionalidades compatibles con
+      nuestras herramientas de desarrollo.
+    </p>
+
+    <p>
+      Por el momento no realizamos páginas que recopilen o almacenen
+      datos de usuarios, sistemas de inicio de sesión, encuestas con
+      almacenamiento de respuestas ni proyectos que requieran bases
+      de datos o sistemas complejos de gestión.
+    </p>
+
+  </div>
+</div>
 
       </div>
     </section>
